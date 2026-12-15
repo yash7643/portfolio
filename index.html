@@ -1,0 +1,1210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yash | Personal Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080d19;
+    --card: #111a2c;
+    --primary: #00d9ff;
+    --secondary: #7565ff;
+    --text: #f4f7ff;
+    --muted: #a3aec2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(8,13,25,.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #ffffff12;
+}
+
+nav {
+    height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.logo span { color: white; }
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 14px;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active { color: var(--primary); }
+
+.menu-btn {
+    display: none;
+    font-size: 27px;
+    cursor: pointer;
+    color: var(--primary);
+}
+
+section {
+    padding: 100px 0;
+}
+
+.home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 120px;
+}
+
+.home-content {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--primary);
+    background: #00d9ff15;
+    border: 1px solid #00d9ff55;
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.home h1 {
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.gradient {
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.home h3 {
+    margin: 20px 0;
+    font-size: 23px;
+    color: var(--muted);
+}
+
+.home p {
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 550px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 13px 25px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: #07111d;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: .3s;
+    display: inline-block;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #00d9ff40;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.profile {
+    width: 320px;
+    height: 320px;
+    max-width: 100%;
+    margin: auto;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 65px #00d9ff35;
+    animation: float 4s infinite ease-in-out;
+}
+
+.profile span {
+    font-size: 110px;
+    font-weight: 800;
+    color: #081321;
+}
+
+@keyframes float {
+    50% { transform: translateY(-15px); }
+}
+
+.socials {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.socials a {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #00d9ff80;
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    transition: .3s;
+}
+
+.socials a:hover {
+    background: var(--primary);
+    color: #081321;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 55px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.about-box, .info-box, .skill-card, .project-card, .contact-box {
+    background: var(--card);
+    border: 1px solid #ffffff12;
+    border-radius: 15px;
+    padding: 30px;
+    transition: .3s;
+}
+
+.about-box:hover, .skill-card:hover, .project-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--primary);
+}
+
+.about-box h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: var(--primary);
+}
+
+.about-box p {
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.info-box p {
+    padding: 12px 0;
+    border-bottom: 1px solid #ffffff12;
+    color: var(--muted);
+}
+
+.info-box strong { color: white; }
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.skill-card {
+    text-align: center;
+}
+
+.skill-icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.skill-card h3 { margin-bottom: 10px; }
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.skill-bar {
+    margin-top: 20px;
+    height: 7px;
+    background: #273247;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.skill-progress {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 20px;
+    transition: width 1.5s;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    overflow: hidden;
+}
+
+.project-icon {
+    height: 170px;
+    display: grid;
+    place-items: center;
+    font-size: 65px;
+    background: linear-gradient(135deg, #172d48, #29245c);
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.project-card h3 {
+    color: var(--primary);
+    font-size: 22px;
+}
+
+.project-card p {
+    color: var(--muted);
+    margin: 12px 0 20px;
+    line-height: 1.7;
+}
+
+.tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.tech span {
+    background: #00d9ff15;
+    color: var(--primary);
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-size: 11px;
+}
+
+.project-card button {
+    width: 100%;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 30px;
+}
+
+.contact-box h3 {
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.contact-item {
+    margin: 22px 0;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.contact-item strong {
+    display: block;
+    color: white;
+    margin-bottom: 5px;
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    background: #080f1e;
+    border: 1px solid #29364b;
+    border-radius: 8px;
+    outline: none;
+    color: white;
+    font-size: 14px;
+}
+
+form input:focus, form textarea:focus {
+    border-color: var(--primary);
+}
+
+form textarea {
+    height: 140px;
+    resize: vertical;
+}
+
+form button { width: 100%; }
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #ffffff12;
+    color: var(--muted);
+}
+
+footer span { color: var(--primary); }
+
+/* PROJECT MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: #000c;
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.modal.show { display: flex; }
+
+.modal-content {
+    background: #111a2c;
+    border: 1px solid var(--primary);
+    padding: 30px;
+    width: 450px;
+    max-width: 100%;
+    border-radius: 15px;
+    position: relative;
+    margin: auto;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    color: var(--primary);
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.demo-display {
+    background: #080f1e;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.demo-display input {
+    width: 100%;
+    padding: 13px;
+    background: #18243a;
+    color: white;
+    border: 1px solid #34415b;
+    border-radius: 7px;
+    margin-bottom: 12px;
+}
+
+.demo-btn {
+    padding: 10px 15px;
+    margin: 4px;
+    background: #172c44;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.demo-btn:hover {
+    background: var(--primary);
+    color: #081321;
+}
+
+#calcResult {
+    font-size: 28px;
+    text-align: right;
+    color: var(--primary);
+    margin-bottom: 15px;
+    min-height: 40px;
+}
+
+#expenseList {
+    text-align: left;
+    max-height: 140px;
+    overflow-y: auto;
+}
+
+.expense-row {
+    padding: 9px;
+    border-bottom: 1px solid #ffffff20;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.delete-btn {
+    color: #ff6b6b;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+#weatherResult { line-height: 2; }
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 75px);
+    justify-content: center;
+    gap: 8px;
+    margin: 20px auto;
+}
+
+.game-cell {
+    width: 75px;
+    height: 75px;
+    font-size: 30px;
+    background: #172c44;
+    border: 1px solid var(--primary);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#gameStatus { color: var(--primary); }
+
+@media(max-width: 800px) {
+    .menu-btn { display: block; }
+
+    .nav-links {
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #10192a;
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+        display: none;
+        gap: 22px;
+    }
+
+    .nav-links.open { display: flex; }
+
+    .home-content, .about-grid, .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-content { text-align: center; }
+    .home p { margin: auto; }
+    .buttons, .socials { justify-content: center; }
+
+    .profile {
+        width: 230px;
+        height: 230px;
+    }
+
+    .profile span { font-size: 85px; }
+
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 550px) {
+    .projects-grid, .skills-grid { grid-template-columns: 1fr; }
+    .section-title { font-size: 30px; }
+    section { padding: 80px 0; }
+    .container { width: 92%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="container">
+        <div class="logo">YASH<span>.</span></div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="menu-btn" id="menuBtn">☰</div>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<section class="home" id="home">
+<div class="container home-content">
+
+    <div>
+        <span class="tag">WELCOME TO MY PORTFOLIO</span>
+
+        <h1>Hello, I'm <br>
+            <span class="gradient">YASH</span>
+        </h1>
+
+        <h3>I'm a <span class="gradient" id="typing"></span></h3>
+
+        <p>
+            I am a Diploma HDCA student and an enthusiastic
+            technology learner. I enjoy creating modern websites,
+            interactive applications and creative digital projects.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn">Explore Projects ↗</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+
+        <div class="socials">
+            <a href="https://github.com/" target="_blank">GH</a>
+            <a href="https://linkedin.com/" target="_blank">in</a>
+            <a href="mailto:yash@example.com">@</a>
+        </div>
+    </div>
+
+    <div class="profile">
+        <span>Y</span>
+    </div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container">
+
+    <h2 class="section-title">About <span class="gradient">Me</span></h2>
+    <p class="section-subtitle">Get to know more about me</p>
+
+    <div class="about-grid">
+
+        <div class="about-box">
+            <h3>Who Am I?</h3>
+            <p>
+                Hello! My name is Yash. I am currently pursuing
+                Diploma in HDCA (Honours Diploma in Computer Applications).
+                I have an interest in web development, programming
+                and technology.
+
+                <br><br>
+
+                My goal is to improve my technical skills and build
+                professional websites and applications. I love learning
+                new technologies and converting creative ideas into reality.
+            </p>
+        </div>
+
+        <div class="info-box">
+            <p><strong>Name:</strong> Yash</p>
+            <p><strong>Qualification:</strong> Diploma HDCA</p>
+            <p><strong>Field:</strong> Computer Applications</p>
+            <p><strong>Interest:</strong> Web Development</p>
+            <p><strong>Projects:</strong> 4 Mini Projects</p>
+            <p><strong>Career Goal:</strong> Web Developer</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+<div class="container">
+
+    <h2 class="section-title">My <span class="gradient">Skills</span></h2>
+    <p class="section-subtitle">Technologies and tools I work with</p>
+
+    <div class="skills-grid">
+
+        <div class="skill-card">
+            <div class="skill-icon">🌐</div>
+            <h3>HTML5</h3>
+            <p>Website structure and semantic HTML</p>
+            <div class="skill-bar"><div class="skill-progress" data-width="90%"></div></div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">🎨</div>
+            <h3>CSS3</h3>
+            <p>Responsive design and animations</p>
+            <div class="skill-bar"><div class="skill-progress" data-width="85%"></div></div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">⚡</div>
+            <h3>JavaScript</h3>
+            <p>Interactive website development</p>
+            <div class="skill-bar"><div class="skill-progress" data-width="75%"></div></div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">🐍</div>
+            <h3>Ms word</h3>
+           
+            <div class="skill-bar"><div class="skill-progress" data-width="65%"></div></div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">💻</div>
+            <h3>Ms EXCEL</h3>
+            <p>Programming fundamentals</p>
+            <div class="skill-bar"><div class="skill-progress" data-width="70%"></div></div>
+        </div>
+
+        
+
+    </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container">
+
+    <h2 class="section-title">My <span class="gradient">Projects</span></h2>
+    <p class="section-subtitle">Some mini projects created using programming</p>
+
+    <div class="projects-grid">
+
+        <div class="project-card">
+            <div class="project-icon">🧮</div>
+            <h3>01. Calculator</h3>
+            <p>A functional calculator with addition, subtraction, multiplication and division.</p>
+            <div class="tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+            <button class="btn" onclick="openDemo('calculator')">Live Demo ↗</button>
+        </div>
+
+        <div class="project-card">
+            <div class="project-icon">💰</div>
+            <h3>02. Expense Tracker</h3>
+            <p>Track daily expenses, manage spending and calculate your total expenses.</p>
+            <div class="tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+            <button class="btn" onclick="openDemo('expense')">Live Demo ↗</button>
+        </div>
+
+        <div class="project-card">
+            <div class="project-icon">🌦️</div>
+            <h3>03. Weather App</h3>
+            <p>Check live weather information by entering a city name.</p>
+            <div class="tech"><span>HTML</span><span>CSS</span><span>API</span></div>
+            <button class="btn" onclick="openDemo('weather')">Live Demo ↗</button>
+        </div>
+
+        <div class="project-card">
+            <div class="project-icon">⭕</div>
+            <h3>04. Tic Tac Toe</h3>
+            <p>A fun two-player game with winning detection and restart functionality.</p>
+            <div class="tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+            <button class="btn" onclick="openDemo('game')">Live Demo ↗</button>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container">
+
+    <h2 class="section-title">Contact <span class="gradient">Me</span></h2>
+    <p class="section-subtitle">Let's connect and work together</p>
+
+    <div class="contact-grid">
+
+        <div class="contact-box">
+            <h3>Get In Touch</h3>
+
+            <div class="contact-item">
+                <strong>📧 Email</strong>
+                yash@example.com
+            </div>
+
+            <div class="contact-item">
+                <strong>📍 Location</strong>
+                India
+            </div>
+
+            <div class="contact-item">
+                <strong>🎓 Education</strong>
+                Diploma HDCA
+            </div>
+
+            <div class="contact-item">
+                <strong>💼 Interested In</strong>
+                Web Development & Programming
+            </div>
+        </div>
+
+        <div class="contact-box">
+            <h3>Send Me a Message</h3>
+
+            <form id="contactForm">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <input type="email" id="email" placeholder="Your Email" required>
+                <input type="text" id="subject" placeholder="Subject" required>
+                <textarea id="message" placeholder="Write your message..." required></textarea>
+                <button type="submit" class="btn">Send Message ↗</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<footer>
+    <p>Copyright © 2026 <span>Yash Portfolio</span>. All Rights Reserved.</p>
+    <p>Designed with ❤️ by Yash</p>
+</footer>
+
+<!-- PROJECT DEMO MODAL -->
+
+<div class="modal" id="demoModal">
+<div class="modal-content">
+
+    <span class="close" onclick="closeDemo()">×</span>
+    <h2 id="demoTitle" class="gradient">Project Demo</h2>
+
+    <div class="demo-display" id="demoArea"></div>
+
+</div>
+</div>
+
+<script>
+
+// MOBILE NAVIGATION
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+    menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.textContent = "☰";
+    });
+});
+
+// TYPING EFFECT
+
+const words = ["HDCA Student", "Web Developer", "Programmer", "Tech Enthusiast"];
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+    const current = words[wordIndex];
+    document.getElementById("typing").textContent =
+        current.substring(0, charIndex);
+
+    if (!deleting) {
+        charIndex++;
+        if (charIndex > current.length) {
+            deleting = true;
+            setTimeout(typeEffect, 1200);
+            return;
+        }
+    } else {
+        charIndex--;
+        if (charIndex < 0) {
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+            charIndex = 0;
+        }
+    }
+
+    setTimeout(typeEffect, deleting ? 50 : 100);
+}
+typeEffect();
+
+// SKILL ANIMATION
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.width = entry.target.dataset.width;
+        }
+    });
+}, {threshold: 0.3});
+
+document.querySelectorAll(".skill-progress").forEach(bar => observer.observe(bar));
+
+// MODAL
+
+const modal = document.getElementById("demoModal");
+const demoArea = document.getElementById("demoArea");
+
+function openDemo(type) {
+    modal.classList.add("show");
+
+    if (type === "calculator") {
+        document.getElementById("demoTitle").textContent = "🧮 Calculator";
+
+        demoArea.innerHTML = `
+            <div id="calcResult">0</div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
+                ${["7","8","9","/","4","5","6","*","1","2","3","-","0",".","C","+","="].map(key =>
+                    `<button class="demo-btn" onclick="calcPress('${key}')">${key}</button>`
+                ).join("")}
+            </div>
+        `;
+    }
+
+    if (type === "expense") {
+        document.getElementById("demoTitle").textContent = "💰 Expense Tracker";
+
+        demoArea.innerHTML = `
+            <input id="expenseName" placeholder="Expense name">
+            <input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="Amount (₹)">
+            <button class="demo-btn" onclick="addExpense()">Add Expense +</button>
+            <h3 style="margin:15px;color:var(--primary)">Total: ₹<span id="totalExpense">0</span></h3>
+            <div id="expenseList"></div>
+        `;
+        renderExpenses();
+    }
+
+    if (type === "weather") {
+        document.getElementById("demoTitle").textContent = "🌦️ Weather App";
+
+        demoArea.innerHTML = `
+            <input id="cityName" placeholder="Enter city name">
+            <button class="demo-btn" onclick="getWeather()">Check Weather</button>
+            <div id="weatherResult" style="margin-top:15px">Enter a city to see its weather.</div>
+        `;
+    }
+
+    if (type === "game") {
+        document.getElementById("demoTitle").textContent = "⭕ Tic Tac Toe";
+
+        demoArea.innerHTML = `
+            <h3 id="gameStatus">Player X's Turn</h3>
+            <div class="game-board" id="gameBoard">
+                ${Array.from({length:9}, (_,i) =>
+                    `<button class="game-cell" onclick="playGame(${i})"></button>`
+                ).join("")}
+            </div>
+            <button class="demo-btn" onclick="resetGame()">Restart Game ↻</button>
+        `;
+        resetGame();
+    }
+}
+
+function closeDemo() {
+    modal.classList.remove("show");
+}
+
+modal.addEventListener("click", e => {
+    if (e.target === modal) closeDemo();
+});
+
+// CALCULATOR
+
+let calcExpression = "";
+let calcDone = false;
+
+function calcPress(key) {
+    const display = document.getElementById("calcResult");
+
+    if (key === "C") {
+        calcExpression = "";
+        display.textContent = "0";
+        calcDone = false;
+        return;
+    }
+
+    if (key === "=") {
+        try {
+            if (!calcExpression || !/^[0-9+\-*/.() ]+$/.test(calcExpression)) return;
+
+            const result = Function('"use strict";return (' + calcExpression + ')')();
+
+            if (!Number.isFinite(result)) throw new Error("Invalid");
+
+            calcExpression = String(Number(result.toPrecision(12)));
+            display.textContent = calcExpression;
+            calcDone = true;
+        } catch {
+            display.textContent = "Error";
+            calcExpression = "";
+        }
+        return;
+    }
+
+    if (calcDone && /[0-9.]/.test(key)) calcExpression = "";
+    calcDone = false;
+
+    if (calcExpression.length < 30) calcExpression += key;
+    display.textContent = calcExpression || "0";
+}
+
+// EXPENSE TRACKER
+
+let expenses = JSON.parse(localStorage.getItem("yashExpenses") || "[]");
+
+function saveExpenses() {
+    localStorage.setItem("yashExpenses", JSON.stringify(expenses));
+}
+
+function addExpense() {
+    const name = document.getElementById("expenseName").value.trim();
+    const amount = Number(document.getElementById("expenseAmount").value);
+
+    if (!name || !Number.isFinite(amount) || amount <= 0) {
+        alert("Please enter a valid expense name and amount.");
+        return;
+    }
+
+    expenses.push({name, amount});
+    saveExpenses();
+    renderExpenses();
+}
+
+function deleteExpense(index) {
+    expenses.splice(index, 1);
+    saveExpenses();
+    renderExpenses();
+}
+
+function renderExpenses() {
+    const list = document.getElementById("expenseList");
+    const total = document.getElementById("totalExpense");
+
+    if (!list || !total) return;
+
+    let sum = expenses.reduce((a, b) => a + b.amount, 0);
+
+    total.textContent = sum.toFixed(2);
+
+    list.innerHTML = expenses.map((item, i) => `
+        <div class="expense-row">
+            <span>${escapeHTML(item.name)} - ₹${item.amount.toFixed(2)}</span>
+            <button class="delete-btn" onclick="deleteExpense(${i})">Delete</button>
+        </div>
+    `).join("") || "No expenses added yet.";
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;",
+        '"': "&quot;", "'": "&#039;"
+    })[char]);
+}
+
+// WEATHER APP
+
+async function getWeather() {
+    const city = document.getElementById("cityName").value.trim();
+    const result = document.getElementById("weatherResult");
+
+    if (!city) {
+        result.textContent = "Please enter a city name.";
+        return;
+    }
+
+    result.textContent = "Loading weather...";
+
+    try {
+        const geoResponse = await fetch(
+            `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`
+        );
+
+        if (!geoResponse.ok) throw new Error("Network error");
+
+        const geo = await geoResponse.json();
+
+        if (!geo.results || !geo.results.length) {
+            throw new Error("City not found");
+        }
+
+        const place = geo.results[0];
+
+        const response = await fetch(
+            `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m`
+        );
+
+        if (!response.ok) throw new Error("Weather unavailable");
+
+        const data = await response.json();
+        const weather = data.current;
+
+        const descriptions = {
+            0:"Clear Sky",1:"Mainly Clear",2:"Partly Cloudy",
+            3:"Overcast",45:"Foggy",48:"Rime Fog",
+            51:"Light Drizzle",53:"Drizzle",55:"Heavy Drizzle",
+            61:"Light Rain",63:"Rain",65:"Heavy Rain",
+            71:"Light Snow",73:"Snow",75:"Heavy Snow",
+            80:"Rain Showers",81:"Heavy Showers",82:"Violent Showers",
+            95:"Thunderstorm",96:"Thunderstorm with Hail",
+            99:"Heavy Thunderstorm"
+        };
+
+        result.innerHTML = `
+            <h2>📍 ${escapeHTML(place.name)}</h2>
+            <h1 class="gradient">${weather.temperature_2m}°C</h1>
+            <h3>${descriptions[weather.weather_code] || "Weather Update"}</h3>
+            <p>Feels Like: ${weather.apparent_temperature}°C</p>
+            <p>Humidity: ${weather.relative_humidity_2m}%</p>
+            <p>Wind Speed: ${weather.wind_speed_10m} km/h</p>
+        `;
+
+    } catch (error) {
+        result.textContent = error.message === "City not found"
+            ? "City not found. Please check the spelling."
+            : "Unable to get weather. Check your internet connection.";
+    }
+}
+
+// TIC TAC TOE
+
+let gameCells = Array(9).fill("");
+let currentPlayer = "X";
+let gameActive = true;
+
+const winningCombinations = [
+    [0,1,2], [3,4,5], [6,7,8],
+    [0,3,6], [1,4,7], [2,5,8],
+    [0,4,8], [2,4,6]
+];
+
+function playGame(index) {
+    if (!gameActive || gameCells[index]) return;
+
+    gameCells[index] = currentPlayer;
+
+    const cells = document.querySelectorAll(".game-cell");
+    cells[index].textContent = currentPlayer;
+
+    const won = winningCombinations.some(combo =>
+        combo.every(i => gameCells[i] === currentPlayer)
+    );
+
+    const status = document.getElementById("gameStatus");
+
+    if (won) {
+        status.textContent = `🎉 Player ${currentPlayer} Wins!`;
+        gameActive = false;
+        return;
+    }
+
+    if (gameCells.every(cell => cell !== "")) {
+        status.textContent = "It's a Draw!";
+        gameActive = false;
+        return;
+    }
+
+    currentPlayer = currentPlayer === "X" ? "O" : "X";
+    status.textContent = `Player ${currentPlayer}'s Turn`;
+}
+
+function resetGame() {
+    gameCells = Array(9).fill("");
+    currentPlayer = "X";
+    gameActive = true;
+
+    document.querySelectorAll(".game-cell").forEach(cell => {
+        cell.textContent = "";
+    });
+
+    document.getElementById("gameStatus").textContent = "Player X's Turn";
+}
+
+// CONTACT FORM
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !subject || !message) {
+        alert("Please complete all fields.");
+        return;
+    }
+
+    const recipient = "yash@example.com"; // Replace with your actual email
+
+    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+
+    const mailURL = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailURL;
+});
+
+</script>
+
+</body>
+</html>
